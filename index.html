@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Rahasia ZAYN HITAM 🤮</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS: Gabungan Background Love Lock & Card Bestie --- */
+        
+        :root {
+            --primary-pink: #ff758c;
+            --soft-pink: #ff7eb3;
+        }
+
+        body {
+            /* MENGGUNAKAN BACKGROUND DARI SCRIPT KE-2 */
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Quicksand', sans-serif;
+            color: #d63384;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden; /* Agar scrollbar tidak muncul karena animasi hati */
+            position: relative;
+        }
+
+        /* Container Hati Beterbangan */
+        #hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Agar tidak mengganggu klik */
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Animasi Hati (Dari Script Bawah) */
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            animation: float 6s linear infinite;
+            bottom: -100px;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Card / UI Utama (Dari Script Atas) */
+        .card {
+            background: rgba(255, 255, 255, 0.95); /* Sedikit lebih solid agar kontras */
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 117, 140, 0.4);
+            width: 90%;
+            max-width: 500px;
+            border: 3px solid #fff0f5;
+            position: relative;
+            z-index: 10; /* Pastikan di atas hati beterbangan */
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #ff6b81;
+            font-size: 2rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0px #ffe4e1;
+        }
+
+        h6 {
+            font-family: 'Quicksand', sans-serif;
+            color: #884a68;
+            font-size: 1rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Area Teka Teki */
+        .puzzle-area {
+            background-color: #fff0f6;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px dashed #ffb6c1;
+            margin-bottom: 20px;
+        }
+
+        .code-display {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            word-break: break-all;
+        }
+
+        .clue-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .clue-item {
+            background: white;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            color: #d63384;
+        }
+
+        /* Input & Button */
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #ffb6c1;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+            background: #fff;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff6b81;
+            box-shadow: 0 0 10px rgba(255, 107, 129, 0.3);
+        }
+
+        button {
+            background-color: #ff6b81;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 4px 0 #d43f5e;
+        }
+
+        button:hover {
+            background-color: #ff4757;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 #d43f5e;
+        }
+
+        /* Pesan Menang */
+        .win-message {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 1s;
+        }
+
+        .map-btn {
+            background-color: #2ecc71;
+            box-shadow: 0 4px 0 #27ae60;
+            margin-top: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .map-btn:hover { background-color: #27ae60; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Hiasan Sticker (Opsional, dihapus agar background animasi hati lebih menonjol) */
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="card">
+        <h1>Ni Hao Zayn</h1>
+        <h6>HITAM PEKAT Queen</h6>
+        <p>
+            Pada sore yang indah ini, aku mau kauuu ngerjain soal ini!
+            Dengan memecahkan <b>Bahasa Emoji</b> nih!
+        </p>
+
+        <div class="puzzle-area">
+            <p style="font-size: 0.9rem; margin-bottom: 5px;">Terjemahkan koordinat ini:</p>
+            
+            <div class="code-display">
+                🧸°🎀🍰'🍦🍦 🍰"S <br>
+                🍦🍦🎀°🦋🦋'🎀🍦.🦄"E
+            </div>
+
+            <div class="clue-box">
+                <div class="clue-item">🍦 = 1</div>
+                <div class="clue-item">🎀 = 2</div>
+                <div class="clue-item">🍰 = 3</div>
+                <div class="clue-item">🦋 = 4</div>
+                <div class="clue-item">🧸 = 7</div>
+                <div class="clue-item">🦄 = 8</div>
+            </div>
+        </div>
+
+        <div id="game-controls">
+            <p style="font-size: 0.9rem; color: #888;">
+                Ketik angkanya lengkap dengan simbol (° ' " S/E)<br>
+                Kalau ada spasi pada soal maka jawabannya juga dispasi
+            </p>
+            <input type="text" id="userAnswer" placeholder="Contoh: 7°23'...">
+            <br>
+            <button onclick="checkAnswer()">Buka Lokasi 🔓</button>
+            <p id="error-msg" style="color: red; display: none; margin-top: 10px; font-weight: bold;">Ups! Masih salah nih coba cek lagi 😉</p>
+        </div>
+
+        <div id="win-screen" class="win-message">
+            <h2>🎉 Yey Ketemu! 🎉</h2>
+            <p>Kamu berhasil memecahkan kode persahabatan kita!</p>
+            <p style="font-weight: bold; color: #d63384;">7°23'11.3"S 112°44'21.8"E</p>
+            <p>Ayo kita bertemu di sini:</p>
+            
+            <a href="https://www.google.com/maps/search/?api=1&query=-7.386472,112.739389" target="_blank">
+                <button class="map-btn">📍 Buka Google Maps</button>
+            </a>
+            
+            <br><br>
+            <small>Stay awesome, bestie! 💖</small>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // --- SCRIPT 1: LOGIKA ANIMASI HATI (BACKGROUND) ---
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤';
+            // Posisi random horizontal
+            heart.style.left = Math.random() * 100 + 'vw';
+            // Ukuran random
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            // Kecepatan animasi random
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            
+            container.appendChild(heart);
+            
+            // Hapus elemen setelah animasi selesai agar tidak memberatkan browser
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        // Jalankan fungsi createHearts setiap 300ms
+        setInterval(createHearts, 300);
+
+
+        // --- SCRIPT 2: LOGIKA GAME / PUZZLE (BESTIE) ---
+        function checkAnswer() {
+            const input = document.getElementById('userAnswer').value.trim();
+            const errorMsg = document.getElementById('error-msg');
+            const controls = document.getElementById('game-controls');
+            const winScreen = document.getElementById('win-screen');
+
+            // Membersihkan input agar tidak case-sensitive dan menghapus spasi berlebih
+            const cleanInput = input.replace(/\s/g, '').toUpperCase();
+            
+            // Logika pengecekan: Memastikan angka utama ada
+            // Target: 7°23'11.3"S 112°44'21.8"E
+            const isCorrect = (
+                cleanInput.includes("7°23'11.3\"S") && 
+                cleanInput.includes("112°44'21.8\"E")
+            );
+
+            if (isCorrect) {
+                // Jika Benar
+                errorMsg.style.display = 'none';
+                controls.style.display = 'none'; // Sembunyikan input
+                winScreen.style.display = 'block'; // Munculkan hadiah
+
+                // Efek Confetti (Hujan Kertas) - Bonus
+                var duration = 3 * 1000;
+                var animationEnd = Date.now() + duration;
+                var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+                var interval = setInterval(function() {
+                    var timeLeft = animationEnd - Date.now();
+
+                    if (timeLeft <= 0) {
+                        return clearInterval(interval);
+                    }
+
+                    var particleCount = 50 * (timeLeft / duration);
+                    confetti(Object.assign({}, defaults, { particleCount, origin: { x: 0.1, y: 0.6 } }));
+                    confetti(Object.assign({}, defaults, { particleCount, origin: { x: 0.9, y: 0.6 } }));
+                }, 250);
+
+            } else {
+                // Jika Salah
+                errorMsg.style.display = 'block';
+                // Animasi getar (shake) pada card
+                const card = document.querySelector('.card');
+                card.style.animation = 'none';
+                card.offsetHeight; /* trigger reflow */
+                card.style.animation = 'shake 0.5s';
+            }
+        }
+
+        // Tambahkan keyframe shake lewat JS
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes shake {
+                0% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                50% { transform: translateX(5px); }
+                75% { transform: translateX(-5px); }
+                100% { transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>
